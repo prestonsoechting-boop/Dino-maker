@@ -150,7 +150,7 @@ function speciesFeatureMarkup(speciesKey, fillUrl){
     case 'ptera':
       return `
         <path d="M62,140 Q10,100 4,55 Q52,108 84,150 Z" fill="${fillUrl}"/>
-        <path d="M150,140 Q212,92 232,48 Q192,100 160,152 Z" fill="${fillUrl}"/>
+        <path d="M174,140 Q226,100 232,55 Q184,108 152,150 Z" fill="${fillUrl}"/>
       `;
     default:
       return '';
