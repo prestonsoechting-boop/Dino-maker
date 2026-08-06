@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arthur's Dino Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>🧬 Arthur's Dino Lab 🦖</h1>
+    <p class="subtitle">Hatch, raise, breed, and battle your very own dinosaurs!</p>
+  </header>
+
+  <nav class="tabs" id="mainTabs">
+    <button class="tab active" data-tab="incubator">🥚 Incubator</button>
+    <button class="tab" data-tab="lab">🧪 Lab</button>
+    <button class="tab" data-tab="nursery">🦕 My Dinos</button>
+    <button class="tab" data-tab="breeding">💞 Breeding</button>
+    <button class="tab" data-tab="battle">⚔️ Battle Arena</button>
+  </nav>
+
+  <main class="app-main">
+
+    <section class="panel active" id="panel-incubator">
+      <h2>Incubator</h2>
+      <p class="hint">Eggs go here after you make them in the Lab or breed two dinosaurs. Click an egg to warm it up and hatch it!</p>
+      <div class="card-grid" id="eggGrid"></div>
+      <p class="empty-msg" id="eggEmpty">No eggs right now — visit the Lab to create one!</p>
+    </section>
+
+    <section class="panel" id="panel-lab">
+      <h2>Lab — Create a Dinosaur</h2>
+      <p class="hint">Pick a species, color, and pattern. Your creation starts as an egg in the Incubator.</p>
+      <div class="lab-layout">
+        <div class="lab-preview">
+          <div class="preview-frame">
+            <svg id="labPreviewSvg" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+              <defs id="labPreviewDefs"></defs>
+              <g id="labPreviewGroup"></g>
+            </svg>
+          </div>
+          <button class="action-btn" id="createEggBtn">🥚 Create Egg</button>
+        </div>
+        <div class="lab-controls">
+          <h3>Species</h3>
+          <div class="species-grid" id="speciesGrid"></div>
+          <h3>Color</h3>
+          <div class="color-options" id="labColorOptions"></div>
+          <h3>Pattern</h3>
+          <div class="pattern-options" id="labPatternOptions"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-nursery">
+      <h2>My Dinosaurs</h2>
+      <p class="hint">Feed, play with, and train your dinos to help them grow from baby → teen → adult.</p>
+      <div class="card-grid" id="dinoGrid"></div>
+      <p class="empty-msg" id="dinoEmpty">No dinosaurs yet — hatch an egg in the Incubator first!</p>
+    </section>
+
+    <section class="panel" id="panel-breeding">
+      <h2>Breeding Lab</h2>
+      <p class="hint">Pick two adult dinosaurs to breed. You'll get a mystery egg with a surprise appearance!</p>
+      <div class="breeding-picker">
+        <div class="breed-slot">
+          <h3>Parent A</h3>
+          <select id="parentA"></select>
+          <div class="breed-preview" id="parentAPreview"></div>
+        </div>
+        <div class="breed-heart">💞</div>
+        <div class="breed-slot">
+          <h3>Parent B</h3>
+          <select id="parentB"></select>
+          <div class="breed-preview" id="parentBPreview"></div>
+        </div>
+      </div>
+      <button class="action-btn" id="breedBtn">Breed!</button>
+      <p class="empty-msg" id="breedEmpty">You need at least 2 adult dinosaurs to breed.</p>
+      <p class="breed-result" id="breedResult"></p>
+    </section>
+
+    <section class="panel" id="panel-battle">
+      <h2>Battle Arena</h2>
+      <p class="hint">Only adult dinosaurs can battle. Win to earn XP and level up!</p>
+      <div class="battle-picker">
+        <div class="breed-slot">
+          <h3>Your Fighter</h3>
+          <select id="fighterSelect"></select>
+          <div class="breed-preview" id="fighterPreview"></div>
+        </div>
+        <div class="breed-heart">⚔️</div>
+        <div class="breed-slot">
+          <h3>Opponent</h3>
+          <div class="opponent-mode">
+            <label><input type="radio" name="oppMode" value="wild" checked> Wild Dino</label>
+            <label><input type="radio" name="oppMode" value="own"> Spar with mine</label>
+          </div>
+          <select id="opponentSelect" style="display:none;"></select>
+          <div class="breed-preview" id="opponentPreview"></div>
+        </div>
+      </div>
+      <button class="action-btn" id="battleBtn">Battle!</button>
+      <p class="empty-msg" id="battleEmpty">You need at least 1 adult dinosaur to battle.</p>
+      <div class="battle-result" id="battleResult"></div>
+      <div class="battle-log" id="battleLog"></div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">Made with 🧪 for Arthur</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
